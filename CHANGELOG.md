@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 ### Changed
 
 - updated dependencies and template
+  - the package and its lock file are managed with [uv](https://docs.astral.sh/uv/) instead of
+    poetry, so working on this project needs `uv` installed: `uv.lock` replaces `poetry.lock`,
+    `task uv:install` replaces `task poetry:install`, and `uv run …` replaces `poetry run …`
 
 ## [4.5.1] 2026-09-08
 

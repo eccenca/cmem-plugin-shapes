@@ -16,9 +16,9 @@ tests/
   test_shapes.py              # Plugin unit + integration tests
   cmemc_command_utils.py      # Helpers for running cmemc CLI in tests
   fixture_dir/                # TTL test data (test_shapes.ttl, etc.)
-pyproject.toml                # Poetry config: rdflib, cmem-client, cmem-plugin-base deps
+pyproject.toml                # uv config: rdflib, cmem-client, cmem-plugin-base deps
 Taskfile.yaml                 # task (taskfile.dev) targets for check/build/format
-.pre-commit-config.yaml       # local hooks: ruff, poetry-check, trivy
+.pre-commit-config.yaml       # local hooks: ruff, uv-lock, uv-sync, trivy
 ```
 
 The entire plugin is a single class `ShapesPlugin(WorkflowPlugin)` in `plugin_shapes.py` (~1150 lines). It uses the `@Plugin(...)` decorator to declare parameters (graph inputs, boolean flags for prefix.cc fetching, provenance, shape import, etc.) and implements `execute()` as the entry point.
@@ -34,7 +34,7 @@ Key responsibilities in `ShapesPlugin`:
 
 ## Development Commands
 
-All commands use `task` (Taskfile.yaml). Ensure Poetry is installed and a `.venv` exists.
+All commands use `task` (Taskfile.yaml). Ensure uv is installed; `task uv:install` creates the `.venv`.
 
 | Command | Description |
 |---------|-------------|
@@ -47,13 +47,13 @@ All commands use `task` (Taskfile.yaml). Ensure Poetry is installed and a `.venv
 | `task check:pytest` | Run tests (with coverage, HTML report) |
 | `task format:fix` | ruff format + safe auto-fixes |
 | `task format:fix-unsafe` | ruff format + all auto-fixes |
-| `task build` | `poetry build` + export requirements.txt |
+| `task build` | `uv build` + export requirements.txt |
 | `task clean` | Remove dist, caches, pyc files |
 | `task update_prefixes` | Refresh prefix.cc data (dev helper) |
 
 To run a single test:
 ```bash
-poetry run pytest tests/test_shapes.py::test_filter_creation -v
+uv run pytest tests/test_shapes.py::test_filter_creation -v
 ```
 
 ## Architecture Notes
